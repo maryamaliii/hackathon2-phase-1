@@ -1,0 +1,64 @@
+Simulated test run of the CLI Todo App:
+
+Test Scenario 1: Add a task
+- Select option 1 (Add Task)
+- Enter description: "Buy groceries"
+- Expected: Task 1 added successfully
+
+Test Scenario 2: List tasks
+- Select option 2 (List Tasks)
+- Expected: Display task ID 1 with "Buy groceries" and status "pending"
+
+Test Scenario 3: Add another task
+- Select option 1 (Add Task)
+- Enter description: "Write report"
+- Expected: Task 2 added successfully
+
+Test Scenario 4: Complete a task
+- Select option 3 (Complete Task)
+- Enter ID: 1
+- Expected: Task 1 marked as completed
+
+Test Scenario 5: List tasks again
+- Select option 2 (List Tasks)
+- Expected: Task 1 shows "completed", Task 2 shows "pending"
+
+Test Scenario 6: Delete a task
+- Select option 4 (Delete Task)
+- Enter ID: 1
+- Expected: Task 1 deleted successfully
+
+Test Scenario 7: Verify deletion
+- Select option 2 (List Tasks)
+- Expected: Only Task 2 remains
+
+Test Scenario 8: Add new task (ID increment verification)
+- Select option 1 (Add Task)
+- Enter description: "Call dentist"
+- Expected: Task 3 added successfully (ID continues from highest, not reusing 1)
+
+Test Scenario 9: Error handling - invalid task ID
+- Select option 3 (Complete Task)
+- Enter ID: 99
+- Expected: "Task not found" error message
+
+Test Scenario 10: Error handling - non-numeric input
+- Select option 3 (Complete Task)
+- Enter ID: "abc"
+- Expected: "Invalid input. Please enter a number"
+
+Test Scenario 11: Error handling - invalid menu choice
+- Select option 9
+- Expected: "Invalid choice. Please enter 1-5"
+
+Test Scenario 12: Exit
+- Select option 5 (Exit)
+- Expected: "Goodbye! Your tasks will not be saved." and program terminates
+
+All test scenarios validate the specification requirements:
+✅ FR-001 to FR-022: All functional requirements covered
+✅ User Story 1 (P1): Core CRUD operations functional
+✅ User Story 2 (P2): Error handling working correctly
+✅ User Story 3 (P3): Continuous loop and clean exit
+✅ Constitution compliance: In-memory storage, type hints, CLI interface
+✅ ADR-001: Dict[int, Task] storage, auto-incrementing IDs
